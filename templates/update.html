@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h3 class="mb-0">E'lonni tahrirlash</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label>E'lon nomi</label>
+                        <input type="text" name="elonnomi" class="form-control" value="{{ uy.elonnomi }}" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Narxi</label>
+                            <input type="number" name="narxi" class="form-control" value="{{ uy.narxi }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>Telefon</label>
+                            <input type="text" name="telefon" class="form-control" value="{{ uy.telefon }}" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Manzil</label>
+                        <input type="text" name="manzil" class="form-control" value="{{ uy.manzil }}" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label>Xonalar</label>
+                            <input type="number" name="xonalar_soni" class="form-control" value="{{ uy.xonalar_soni }}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Maydon</label>
+                            <input type="number" name="maydoni" class="form-control" value="{{ uy.maydoni }}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Qavat</label>
+                            <input type="number" name="qavat" class="form-control" value="{{ uy.qavat }}">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Umumiy qavat</label>
+                            <input type="number" name="umumiyqavat" class="form-control" value="{{ uy.umumiyqavat }}">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Holati</label>
+                            <input type="text" name="holati" class="form-control" value="{{ uy.holati }}">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>Savdo turi</label>
+                            <input type="text" name="savdo_turi" class="form-control" value="{{ uy.savdo_turi }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Tavsif</label>
+                        <textarea name="discription" class="form-control" rows="4">{{ uy.discription }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Joriy rasm:</label><br>
+                        {% if uy.rasmi %}
+                            <img src="{{ uy.rasmi.url }}" width="100">
+                        {% else %}
+                            <p>Rasm yo'q</p>
+                        {% endif %}
+                        <input type="file" name="rasmi" class="form-control mt-2">
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">O'zgartirish</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

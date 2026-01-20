@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Yangi e'lon qo'shish</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label>E'lon nomi</label>
+                        <input type="text" name="elonnomi" class="form-control" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Narxi</label>
+                            <input type="number" name="narxi" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>Telefon</label>
+                            <input type="text" name="telefon" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Manzil</label>
+                        <input type="text" name="manzil" class="form-control" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label>Xonalar soni</label>
+                            <input type="number" name="xonalar_soni" class="form-control">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Maydoni (m²)</label>
+                            <input type="number" name="maydoni" class="form-control">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Qavat</label>
+                            <input type="number" name="qavat" class="form-control">
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label>Umumiy qavat</label>
+                            <input type="number" name="umumiyqavat" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label>Holati</label>
+                            <select name="holati" class="form-select">
+                                <option value="yangi">Yangi</option>
+                                <option value="tamirlangan">Ta'mirlangan</option>
+                                <option value="eskirgan">Eskirgan</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>Savdo turi</label>
+                            <select name="savdo_turi" class="form-select">
+                                <option value="sotuv">Sotuv</option>
+                                <option value="ijara">Ijara</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Tavsif (Description)</label>
+                        <textarea name="discription" class="form-control" rows="4"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Rasm yuklash</label>
+                        <input type="file" name="rasmi" class="form-control">
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Saqlash</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

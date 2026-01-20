@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card mb-3">
+    <div class="row g-0">
+        <div class="col-md-6">
+            {% if uy.rasmi %}
+                <img src="{{ uy.rasmi.url }}" class="img-fluid rounded-start w-100" alt="{{ uy.elonnomi }}">
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <div class="card-body">
+                <h2 class="card-title">{{ uy.elonnomi }}</h2>
+                <h4 class="text-success">{{ uy.narxi }} so'm</h4>
+                <hr>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Manzil:</strong> {{ uy.manzil }}</li>
+                    <li class="list-group-item"><strong>Xonalar:</strong> {{ uy.xonalar_soni }} ta</li>
+                    <li class="list-group-item"><strong>Maydoni:</strong> {{ uy.maydoni }} m²</li>
+                    <li class="list-group-item"><strong>Qavat:</strong> {{ uy.qavat }} / {{ uy.umumiyqavat }}</li>
+                    <li class="list-group-item"><strong>Holati:</strong> {{ uy.holati }}</li>
+                    <li class="list-group-item"><strong>Savdo turi:</strong> {{ uy.savdo_turi }}</li>
+                    <li class="list-group-item"><strong>Telefon:</strong> {{ uy.telefon }}</li>
+                </ul>
+                <p class="card-text mt-3">{{ uy.discription }}</p>
+
+                <div class="mt-3">
+                    <a href="{% url 'update' uy.id %}" class="btn btn-warning">Tahrirlash</a>
+                    <a href="{% url 'delete' uy.id %}" class="btn btn-danger" onclick="return confirm('Rostdan ham o\'chirmoqchimisiz?')">O'chirish</a>
+                    <a href="{% url 'index' %}" class="btn btn-secondary">Ortga</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

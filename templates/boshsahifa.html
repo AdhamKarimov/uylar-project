@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 text-center">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Orzuingizdagi uyni toping!</h1>
+        <p class="col-md-8 fs-4 mx-auto">Bizning saytimizda uylarni sotib olishingiz yoki o'z uyingizni sotuvga qo'yishingiz mumkin.</p>
+
+        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+            <a href="{% url 'index' %}" class="btn btn-primary btn-lg px-4 gap-3">Uylarni ko'rish</a>
+
+            <a href="{% url 'create' %}" class="btn btn-success btn-lg px-4">E'lon qo'shish</a>
+        </div>
+    </div>
+</div>
+
+<div class="row align-items-md-stretch">
+    <div class="col-md-6">
+        <div class="h-100 p-5 text-white bg-dark rounded-3">
+            <h2>Uyingizni soting</h2>
+            <p>Uyingizni tez va oson soting. Rasmga oling, ma'lumotlarni kiriting va joylang.</p>
+            <a href="{% url 'create' %}" class="btn btn-outline-light" type="button">E'lon berish</a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="h-100 p-5 bg-light border rounded-3">
+            <h2>Ijaraga uy kerakmi?</h2>
+            <p>Talabalar va oilalar uchun arzon va qulay ijara uylarini bizdan toping.</p>
+            <a href="{% url 'index' %}" class="btn btn-outline-secondary" type="button">Qidirish</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
